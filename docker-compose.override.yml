@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  jenkins:
+    build:
+      context: ./jenkins_ansible
+      no_cache: true
+    volumes:
+      - ./jenkins_home:/var/jenkins_home
+      - ./workshop2/newbie_id_rsa:/var/jenkins_home/.ssh/id_rsa:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    environment:
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+    user: root 
